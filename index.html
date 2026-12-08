@@ -468,7 +468,8 @@ button { font-family: inherit; }
 
 const SHEETS_URL = "https://script.google.com/macros/s/AKfycbypsYcX5vFoHC9HQKkyzYyBwBN6sdnO8-fHoEN0uCnsdWQWjsE0jZ22c4VTbstg4mlM/exec";
 
-const SITE_URL = window.location.href;
+// Endereço limpo do quiz, sem parâmetros extras.
+const SITE_URL = window.location.origin + window.location.pathname;
 
 let sessionId = "";
 let trackingQueue = Promise.resolve();
@@ -844,7 +845,7 @@ function showScreen(screen) {
 }
 
 
-// INICIAR QUIZ - FUNÇÃO CORRIGIDA
+// INICIAR QUIZ
 
 function startQuiz() {
   currentQuestion = 0;
@@ -1160,16 +1161,15 @@ async function createStoryImage(card) {
   ctx.font = "28px Georgia";
   ctx.fillText("QUAL É A SUA CARTA?", 540, 1640);
 
-  ctx.fillStyle = "#FFFFFF";
-  ctx.font = "23px Arial";
+  // FRASE DECORATIVA NO LUGAR DA URL
 
-  drawWrappedText(
-    ctx,
-    SITE_URL,
+  ctx.fillStyle = "#E8D3B5";
+  ctx.font = "26px Georgia";
+
+  ctx.fillText(
+    "DESCUBRA SUA CARTA TAMBÉM!",
     540,
-    1700,
-    820,
-    34
+    1700
   );
 
   ctx.fillStyle = "#C6A477";
